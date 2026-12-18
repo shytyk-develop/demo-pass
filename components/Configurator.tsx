@@ -12,9 +12,14 @@ export function Configurator() {
   const [size, setSize] = useState(sizes[0]);
   const [added, setAdded] = useState<string[]>([]);
   const [quantity, setQuantity] = useState(1);
+  const [promo, setPromo] = useState("");
 
   const chosenExtras = extras.filter((extra) => added.includes(extra.id));
-  const total = quantity * chosenExtras.reduce((sum, extra) => sum + extra.price, size.price);
+  const base = quantity * chosenExtras.reduce((sum, extra) => sum + extra.price, size.price);
+  const code = promo.trim().toUpperCase();
+  const discount = code === "LAUNCH10" ? Math.round(base * 0.1) : 0;
+  const total = base - discount;
+  const promoError = promo && code !== "LAUNCH10" ? "Sorry, that code isn’t valid." : "";
   const order = [site.name, finish.name, size.name, ...chosenExtras.map((extra) => extra.name), `× ${quantity}`].join(", ");
 
   return (
@@ -86,6 +91,9 @@ export function Configurator() {
                   </button>
                 </div>
               </div>
+              <div className="row">
+                <input type="text" placeholder="Promo code" value={promo} onChange={(e) => setPromo(e.target.value)} />
+              </div>
             </div>
           </fieldset>
 
@@ -93,6 +101,12 @@ export function Configurator() {
             <p>
               {configurator.totalLabel} <strong aria-live="polite">{formatPrice(total)}</strong>
             </p>
+            {discount > 0 && (
+              <p>
+                Discount <strong>−{formatPrice(discount)}</strong>
+              </p>
+            )}
+            {promoError && <p className="error">{promoError}</p>}
             <a className="button" href={`mailto:${site.email}?subject=${encodeURIComponent(order)}`}>
               {configurator.button}
             </a>
