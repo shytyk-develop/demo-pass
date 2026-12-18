@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import { Button, MoreLink } from "@/components/Button";
 import { Laptop, Phone } from "@/components/Device";
-import { hero, heroLaptop, heroPhone } from "@/content/site";
+import { finishes, hero, heroLaptop, heroPhone } from "@/content/site";
 
 export function Hero() {
+  const [finish, setFinish] = useState(finishes[2]);
+
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
@@ -15,9 +20,16 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-stage" data-tone="sky">
+      <div className="hero-stage" data-tone={finish.tone}>
         <Laptop picture={heroLaptop} />
         <Phone picture={heroPhone} />
+        <div className="swatches">
+          {finishes.map((item) => (
+            <label key={item.id} data-tone={item.tone} title={item.name}>
+              <input type="radio" name="finish" aria-label={item.name} checked={item.id === finish.id} onChange={() => setFinish(item)} />
+            </label>
+          ))}
+        </div>
       </div>
     </section>
   );
