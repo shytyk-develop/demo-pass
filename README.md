@@ -1,22 +1,22 @@
-# Сайт-шаблон
+# Product site template
 
-Одностраничный сайт продукта в стиле Apple с заглушками вместо текстов и картинок.
+A one-page product site in an Apple-like style, with placeholders instead of real text and images.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Откройте адрес, который покажет команда, обычно http://localhost:3000.
+Open the address the command prints, usually http://localhost:3000.
 
-## Как заменить заглушки
+## Replacing the placeholders
 
-Весь контент лежит в `content/site.ts`: тексты, кнопки, цены, вопросы, характеристики.
+All content lives in `content/site.ts`: text, buttons, prices, questions and specs.
 
-Чтобы поставить свою картинку, положите файл в папку `public` и добавьте `src`:
+To use your own image, put the file in the `public` folder (create it if it is missing) and add `src`:
 
 ```ts
 export const heroLaptop: Picture = { src: "/laptop.jpg", alt: "Product on a laptop", size: "2560 × 1600" };
 ```
 
-Карта проекта для агентов в `AGENTS.md`.
+The project map for agents is in `AGENTS.md`.
