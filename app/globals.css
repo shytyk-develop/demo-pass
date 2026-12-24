@@ -119,8 +119,15 @@ fieldset { min-width: 0; border: 0; }
 /* Centered copy, devices on a soft glow in the chosen finish, finish picker, facts row */
 .hero { overflow: hidden; padding: clamp(64px, 9vw, 128px) var(--gutter) var(--space); text-align: center; }
 .hero-copy { display: grid; justify-items: center; gap: 20px; max-width: 860px; margin: 0 auto; }
-.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: linear-gradient(135deg, var(--btn-from), var(--btn-to)); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 4px 14px rgb(94 92 230 / 35%); }
-.hero-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 30%); }
+/* "New" badge: frosted pill with a thin gradient border, accent text and a softly pulsing dot */
+.hero-eyebrow { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 14px; border: 1px solid transparent; border-radius: 99px; background: linear-gradient(color-mix(in srgb, var(--bg) 82%, transparent), color-mix(in srgb, var(--bg) 82%, transparent)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--btn-from) 55%, transparent), color-mix(in srgb, var(--btn-to) 55%, transparent)) border-box; backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 6px 24px color-mix(in srgb, var(--btn-to) 16%, transparent); font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.hero-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--btn-from), var(--btn-to)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--btn-to) 18%, transparent); animation: eyebrow-pulse 2.4s ease-in-out infinite; }
+.hero-eyebrow { color: var(--link); }
+@keyframes eyebrow-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--btn-to) 18%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--btn-to) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-eyebrow::before { animation: none; } }
 .hero-text { max-width: 600px; color: var(--muted); font-size: 21px; line-height: 1.38; letter-spacing: -0.016em; }
 .hero-copy .actions { justify-content: center; margin-top: 8px; }
 
