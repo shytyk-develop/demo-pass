@@ -47,7 +47,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 52px; background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--text); font: 17px/1.47 var(--font); letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; }
-h1 { font-size: clamp(46px, 7.2vw, 96px); line-height: 1; letter-spacing: -0.04em; }
+h1 { font-size: clamp(46px, 7.2vw, 96px); line-height: 1; letter-spacing: -0.04em; color: var(--green); }
 h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.06; letter-spacing: -0.032em; }
 p { text-wrap: pretty; }
 ul { list-style: none; }
