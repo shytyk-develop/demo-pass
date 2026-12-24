@@ -119,7 +119,8 @@ fieldset { min-width: 0; border: 0; }
 /* Centered copy, devices on a soft glow in the chosen finish, finish picker, facts row */
 .hero { overflow: hidden; padding: clamp(64px, 9vw, 128px) var(--gutter) var(--space); text-align: center; }
 .hero-copy { display: grid; justify-items: center; gap: 20px; max-width: 860px; margin: 0 auto; }
-.hero-eyebrow { padding: 5px 14px; border-radius: 99px; background: var(--bg-soft); color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 99px; background: linear-gradient(135deg, var(--btn-from), var(--btn-to)); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 4px 14px rgb(94 92 230 / 35%); }
+.hero-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgb(255 255 255 / 30%); }
 .hero-text { max-width: 600px; color: var(--muted); font-size: 21px; line-height: 1.38; letter-spacing: -0.016em; }
 .hero-copy .actions { justify-content: center; margin-top: 8px; }
 
