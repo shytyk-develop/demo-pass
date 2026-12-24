@@ -13,19 +13,34 @@ export function BuyBar() {
   useEffect(() => {
     const hero = document.getElementById("top");
     const configurator = document.getElementById("buy");
-    const observers: IntersectionObserver[] = [];
+    let frame = 0;
 
-    if (hero) {
-      const observer = new IntersectionObserver(([entry]) => setHeroGone(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0));
-      observer.observe(hero);
-      observers.push(observer);
-    }
-    if (configurator) {
-      const observer = new IntersectionObserver(([entry]) => setConfiguratorOn(entry.isIntersecting));
-      observer.observe(configurator);
-      observers.push(observer);
-    }
-    return () => observers.forEach((observer) => observer.disconnect());
+    // Compute from live geometry on every scroll/resize, so the state is always
+    // derived from the current position and never from a stale or batched event.
+    const update = () => {
+      frame = 0;
+      const viewport = window.innerHeight;
+      setHeroGone(hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > viewport);
+      if (configurator) {
+        const rect = configurator.getBoundingClientRect();
+        setConfiguratorOn(rect.top < viewport && rect.bottom > 0);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Layout can shift after images/fonts load.
+    window.addEventListener("load", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+    };
   }, []);
 
   const visible = heroGone && !configuratorOn;
