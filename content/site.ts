@@ -40,8 +40,16 @@ export const hero = {
   ],
 };
 
-export const heroLaptop: Picture = { alt: "Product on a laptop", size: "2560 × 1600" };
-export const heroPhone: Picture = { alt: "Product on a phone", size: "1179 × 2556" };
+export const heroLaptop: Picture = {
+  src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&h=1000&q=80",
+  alt: "Product on a laptop",
+  size: "2560 × 1600",
+};
+export const heroPhone: Picture = {
+  src: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=1300&q=80",
+  alt: "Product on a phone",
+  size: "1179 × 2556",
+};
 
 // Cards that scroll sideways
 export const highlights = { title: "Get the highlights." };
