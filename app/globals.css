@@ -7,8 +7,12 @@
   --muted: #6e6e73; /* secondary text */
   --line: #d2d2d7;
   --fill: #e8e8ed; /* round buttons, stepper */
-  --blue: #0071e3; /* buttons */
-  --link: #0066cc;
+  --blue: #0071e3; /* focus ring */
+  --btn-from: #0a84ff; /* buttons gradient */
+  --btn-to: #5e5ce6;
+  --btn-from-hover: #0071e3;
+  --btn-to-hover: #4b49d1;
+  --link: #4f4bd8;
   --green: #34c759; /* switch when on */
   --header: rgb(255 255 255 / 76%);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -26,7 +30,11 @@
     --muted: #98989d;
     --line: #38383b;
     --fill: #2c2c2e;
-    --link: #2997ff;
+    --link: #8f8dff;
+    --btn-from: #0a84ff;
+    --btn-to: #6e6cf0;
+    --btn-from-hover: #3d9bff;
+    --btn-to-hover: #8280ff;
     --green: #30d158;
     --header: rgb(22 22 23 / 78%);
   }
@@ -56,9 +64,9 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 fieldset { min-width: 0; border: 0; }
 :focus-visible { outline: 4px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 2px; }
 
-.button { display: inline-block; padding: 11px 22px; border-radius: 99px; background: var(--blue); color: #fff; line-height: 1.3; white-space: nowrap; transition: background 0.2s; }
-.button:hover { background: #0066cc; }
-.button:active { background: #0055aa; }
+.button { display: inline-block; padding: 11px 22px; border-radius: 99px; background: linear-gradient(135deg, var(--btn-from), var(--btn-to)); color: #fff; line-height: 1.3; white-space: nowrap; box-shadow: 0 4px 14px color-mix(in srgb, var(--btn-to) 35%, transparent); transition: filter 0.2s, transform 0.2s, box-shadow 0.2s; }
+.button:hover { background: linear-gradient(135deg, var(--btn-from-hover), var(--btn-to-hover)); transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--btn-to) 45%, transparent); }
+.button:active { transform: translateY(0); filter: brightness(0.92); box-shadow: none; }
 .button-small { padding: 5px 13px; font-size: 13px; letter-spacing: -0.01em; }
 .more-link { display: inline-flex; align-items: baseline; gap: 6px; border-radius: 4px; color: var(--link); white-space: nowrap; }
 .more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
