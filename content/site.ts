@@ -4,7 +4,7 @@ import type { Feature, Finish, FooterColumn, Highlight, Link, Option, Picture, Q
 
 // Name, search description, currency, email
 export const site = {
-  name: "Product",
+  name: "Apple",
   seoTitle: "Product",
   seoDescription: "A short description of the product for search results.",
   currency: "$",
