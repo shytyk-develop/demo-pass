@@ -21,6 +21,9 @@ export const navigation: Link[] = [
 
 export const headerButton: Link = { label: "Buy", href: "#buy" };
 
+// Slim bar fixed to the bottom. The starting price is the cheapest size
+export const buyBar = { priceLabel: "From", button: { label: "Buy", href: "#buy" } satisfies Link };
+
 // Hero
 export const hero = {
   title: "Meet the new Product.",

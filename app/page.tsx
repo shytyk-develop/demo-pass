@@ -1,3 +1,4 @@
+import { BuyBar } from "@/components/BuyBar";
 import { Closing } from "@/components/Closing";
 import { Configurator } from "@/components/Configurator";
 import { Faq } from "@/components/Faq";
@@ -24,6 +25,7 @@ export default function Page() {
         <Closing />
       </main>
       <Footer />
+      <BuyBar />
     </>
   );
 }
