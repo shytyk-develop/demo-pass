@@ -23,7 +23,7 @@ export const headerButton: Link = { label: "Buy", href: "#buy" };
 
 // Hero
 export const hero = {
-  title: "Meet the new Product.",
+  title: "Hello from Claude.",
   text: "Use this paragraph to say what the product is and who it is for. Two sentences are enough.",
   primaryButton: { label: "Buy", href: "#buy" },
   secondaryButton: { label: "Learn more", href: "#features" },
