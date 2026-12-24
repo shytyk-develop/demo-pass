@@ -26,10 +26,18 @@ export const buyBar = { priceLabel: "From", button: { label: "Buy", href: "#buy"
 
 // Hero
 export const hero = {
+  eyebrow: "New",
   title: "Meet the new Product.",
   text: "Use this paragraph to say what the product is and who it is for. Two sentences are enough.",
   primaryButton: { label: "Buy", href: "#buy" },
   secondaryButton: { label: "Learn more", href: "#features" },
+  finishLabel: "Finish",
+  // Three short facts under the devices
+  facts: [
+    { id: "speed", value: "2×", label: "Faster than before" },
+    { id: "battery", value: "18 hr", label: "All-day battery" },
+    { id: "weight", value: "1.2 kg", label: "Light enough to carry" },
+  ],
 };
 
 export const heroLaptop: Picture = { alt: "Product on a laptop", size: "2560 × 1600" };
