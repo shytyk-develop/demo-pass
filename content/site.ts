@@ -27,7 +27,7 @@ export const buyBar = { priceLabel: "From", button: { label: "Buy", href: "#buy"
 // Hero
 export const hero = {
   eyebrow: "New",
-  title: "Automatic setup works.",
+  title: "Setup made simple.",
   text: "Use this paragraph to say what the product is and who it is for. Two sentences are enough.",
   primaryButton: { label: "Buy", href: "#buy" },
   secondaryButton: { label: "Learn more", href: "#features" },
