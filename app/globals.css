@@ -246,6 +246,11 @@ fieldset { min-width: 0; border: 0; }
   .header[data-open="true"] nav { display: flex; }
 }
 
+.buy-bar { position: fixed; right: 0; bottom: 0; left: 0; z-index: 9; display: flex; align-items: center; gap: 16px; padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom)); background: var(--header); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); font-size: 14px; transform: translateY(100%); visibility: hidden; transition: transform 0.35s ease, visibility 0s 0.35s; }
+.buy-bar[data-visible="true"] { transform: none; visibility: visible; transition: transform 0.35s ease; }
+.buy-bar-name { font-weight: 600; margin-right: auto; }
+.buy-bar-price { color: var(--muted); }
+
 @media (prefers-reduced-motion: reduce) {
   html, .cards { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
